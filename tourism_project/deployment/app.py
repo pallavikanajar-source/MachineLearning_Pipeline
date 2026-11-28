@@ -10,8 +10,8 @@ model_path = os.path.join(os.path.dirname(__file__), "best_tourism_prediction_mo
 model = joblib.load(model_path)
 
 # Extract trained model and classification threshold
-model = model_artifact["model"]
-classification_threshold = model_artifact["threshold"]
+#model = model_artifact["model"]
+#classification_threshold = model_artifact["threshold"]
 
 
 # Streamlit UI for Tourism Package Prediction
