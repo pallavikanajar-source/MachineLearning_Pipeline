@@ -13,6 +13,9 @@ model = joblib.load(model_path)
 #model = model_artifact["model"]
 #classification_threshold = model_artifact["threshold"]
 
+st.write("Loaded model type:", type(model))
+st.write("Has predict method:", hasattr(model, "predict"))
+
 
 # Streamlit UI for Tourism Package Prediction
 st.title("Tourism Package Prediction App")
@@ -123,9 +126,14 @@ input_data = pd.DataFrame([{
 }])
 
 
+
 # Prediction
 if st.button("Predict Tourism Package"):
     # Calculate probability of customer purchasing package
+    st.write("Input type:", type(input_data))
+    st.write("Input shape:", input_data.shape)
+    st.write("Input columns:", input_data.columns.tolist())
+    st.write(input_data)
     prediction = model.predict(input_data)[0]
     result = (
         "Tourism Package Purchased"
