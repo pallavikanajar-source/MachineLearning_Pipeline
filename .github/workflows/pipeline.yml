@@ -53,7 +53,7 @@ jobs:
             ytest.csv
 
   model-traning:
-    name: Model Training
+    name: Model Train
     needs: data-prep
     runs-on: ubuntu-latest
     steps:
