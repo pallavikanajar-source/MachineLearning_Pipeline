@@ -15,21 +15,21 @@ classification_threshold = model_data["threshold"]
 numeric_features = model_data["numeric_features"]
 categorical_features = model_data["categorical_features"]
 
-st.write("Model type:", type(model).__name__)
-st.write("Threshold:", classification_threshold)
-st.write("Has predict:", hasattr(model, "predict"))
-st.write("Has predict_proba:", hasattr(model, "predict_proba"))
+#st.write("Model type:", type(model).__name__)
+#st.write("Threshold:", classification_threshold)
+#st.write("Has predict:", hasattr(model, "predict"))
+#st.write("Has predict_proba:", hasattr(model, "predict_proba"))
 
-if isinstance(model, dict):
-    st.write("Dictionary keys:", list(model.keys()))
+#if isinstance(model, dict):
+#    st.write("Dictionary keys:", list(model.keys()))
 
-    for key, value in model.items():
-        st.write(
-            f"Key: {key} | "
-            f"Type: {type(value).__name__} | "
-            f"Has predict: {hasattr(value, 'predict')} | "
-            f"Has predict_proba: {hasattr(value, 'predict_proba')}"
-        )
+#    for key, value in model.items():
+#        st.write(
+#            f"Key: {key} | "
+#            f"Type: {type(value).__name__} | "
+#            f"Has predict: {hasattr(value, 'predict')} | "
+#            f"Has predict_proba: {hasattr(value, 'predict_proba')}"
+#        )
 
 # Streamlit UI for Tourism Package Prediction
 st.title("Tourism Package Prediction App")
@@ -139,15 +139,13 @@ input_data = pd.DataFrame([{
     'MonthlyIncome': income
 }])
 
-
-
 # Prediction
 if st.button("Predict Tourism Package"):
 
     # Debugging
-    st.write("Input shape:", input_data.shape)
-    st.write("Input columns:", input_data.columns.tolist())
-    st.write(input_data)
+#    st.write("Input shape:", input_data.shape)
+#    st.write("Input columns:", input_data.columns.tolist())
+#    st.write(input_data)
 
     # Get probability of purchasing package
     purchase_probability = model.predict_proba(input_data)[0, 1]
@@ -157,11 +155,13 @@ if st.button("Predict Tourism Package"):
         purchase_probability >= classification_threshold
     )
 
-    result = (
-        "Tourism Package Purchased"
-        if prediction == 1
-        else "Not Purchased"
-    )
+   # Display prediction
+    if prediction == 1:
+        st.success("Tourism Package Purchased")
+    else:
+        st.info("Tourism Package Not Purchased")
 
-    st.subheader("Prediction Result:")
-    st.success(f"The model predicts: **{result}**")
+    # Display probability
+    st.write(
+        f"Purchase Probability: {purchase_probability:.2%}"
+    )
