@@ -5,8 +5,8 @@ import os
 
 
 # Load the model locally
-#model_path = os.path.join(os.path.dirname(__file__), "best_tourism_prediction_model_v1.joblib")
-model_path = "tourism_project/deployment/best_tourism_prediction_model_v1.joblib")
+model_path = os.path.join(os.path.dirname(__file__), "best_tourism_prediction_model_v1.joblib")
+#model_path = "tourism_project/deployment/best_tourism_prediction_model_v1.joblib")
 model = joblib.load(model_path)
 
 # Extract trained model and classification threshold
