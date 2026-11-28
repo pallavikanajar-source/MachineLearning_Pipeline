@@ -17,6 +17,16 @@ st.write("Loaded model type:", type(model))
 st.write("Has predict method:", hasattr(model, "predict"))
 st.write("Has predict_proba:", hasattr(model, "predict_proba"))
 
+if isinstance(model, dict):
+    st.write("Dictionary keys:", list(model.keys()))
+
+    for key, value in model.items():
+        st.write(
+            f"Key: {key} | "
+            f"Type: {type(value).__name__} | "
+            f"Has predict: {hasattr(value, 'predict')} | "
+            f"Has predict_proba: {hasattr(value, 'predict_proba')}"
+        )
 
 # Streamlit UI for Tourism Package Prediction
 st.title("Tourism Package Prediction App")
