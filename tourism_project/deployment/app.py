@@ -129,12 +129,22 @@ input_data = pd.DataFrame([{
 
 # Prediction
 if st.button("Predict Tourism Package"):
+
     # Calculate probability of customer purchasing package
     st.write("Input type:", type(input_data))
     st.write("Input shape:", input_data.shape)
     st.write("Input columns:", input_data.columns.tolist())
     st.write(input_data)
-    prediction = model.predict(input_data)[0]
+
+    # Classification threshold used during model evaluation
+    classification_threshold = 0.45
+
+    # Probability of customer purchasing the package (Class 1)
+    purchase_probability = model.predict_proba(input_data)[:, 1][0]
+
+    # Apply the same threshold used during model evaluation
+    prediction = int(purchase_probability >= classification_threshold)
+    
     result = (
         "Tourism Package Purchased"
         if prediction == 1
