@@ -47,10 +47,10 @@ jobs:
         with:
           name: data-splits
           path: |
-            tourism_project/data/processed/Xtrain.csv
-            tourism_project/data/processed/Xtest.csv
-            tourism_project/data/processed/ytrain.csv
-            tourism_project/data/processed/ytest.csv
+            Xtrain.csv
+            Xtest.csv
+            ytrain.csv
+            ytest.csv
 
   model-traning:
     name: Model Train
@@ -67,12 +67,6 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: data-splits
-          path: |
-            tourism_project/data/processed/Xtrain.csv
-            tourism_project/data/processed/Xtest.csv
-            tourism_project/data/processed/ytrain.csv
-            tourism_project/data/processed/ytest.csv
-            
       - name: Start MLflow Server
         run: |
           nohup mlflow ui --host 0.0.0.0 --port 5000 &  # Run MLflow UI in the background
