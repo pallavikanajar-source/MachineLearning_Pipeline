@@ -34,15 +34,10 @@ mlflow.set_experiment("MLOps_tourism_prediction")
 # LOAD TRAINING AND TEST DATA
 # ============================================================
 
-Xtrain_path = "data/processed/Xtrain.csv"
-Xtest_path = "data/processed/Xtest.csv"
-ytrain_path = "data/processed/ytrain.csv"
-ytest_path = "data/processed/ytest.csv"
-
-Xtrain = pd.read_csv(Xtrain_path)
-Xtest = pd.read_csv(Xtest_path)
-ytrain = pd.read_csv(ytrain_path).squeeze()
-ytest = pd.read_csv(ytest_path).squeeze()
+Xtrain = pd.read_csv("Xtrain.csv")
+Xtest  = pd.read_csv("Xtest.csv")
+ytrain = pd.read_csv("ytrain.csv").squeeze()
+ytest  = pd.read_csv("ytest.csv").squeeze()
 
 
 # ============================================================
