@@ -7,14 +7,17 @@ import os
 # Load the model locally
 #model_path = os.path.join(os.path.dirname(__file__), "best_tourism_prediction_model_v1.joblib")
 model_path = "tourism_project/deployment/best_tourism_prediction_model_v1.joblib"
-model = joblib.load(model_path)
+model_data = joblib.load(model_path)
 
-# Extract trained model and classification threshold
-#model = model_artifact["model"]
-#classification_threshold = model_artifact["threshold"]
-st.write("Saved model class:", model.__class__.__name__)
-st.write("Loaded model type:", type(model))
-st.write("Has predict method:", hasattr(model, "predict"))
+model = model_data["model"]
+classification_threshold = model_data["threshold"]
+
+numeric_features = model_data["numeric_features"]
+categorical_features = model_data["categorical_features"]
+
+st.write("Model type:", type(model).__name__)
+st.write("Threshold:", classification_threshold)
+st.write("Has predict:", hasattr(model, "predict"))
 st.write("Has predict_proba:", hasattr(model, "predict_proba"))
 
 if isinstance(model, dict):
@@ -141,20 +144,18 @@ input_data = pd.DataFrame([{
 # Prediction
 if st.button("Predict Tourism Package"):
 
-    # Calculate probability of customer purchasing package
-    st.write("Input type:", type(input_data))
+    # Debugging
     st.write("Input shape:", input_data.shape)
     st.write("Input columns:", input_data.columns.tolist())
     st.write(input_data)
 
-    # Classification threshold used during model evaluation
-    classification_threshold = 0.45
+    # Get probability of purchasing package
+    purchase_probability = model.predict_proba(input_data)[0, 1]
 
-    # Probability of customer purchasing the package (Class 1)
-    purchase_probability = model.predict_proba(input_data)[:, 1][0]
-
-    # Apply the same threshold used during model evaluation
-    prediction = int(purchase_probability >= classification_threshold)
+    # Apply saved classification threshold
+    prediction = int(
+        purchase_probability >= classification_threshold
+    )
 
     result = (
         "Tourism Package Purchased"
