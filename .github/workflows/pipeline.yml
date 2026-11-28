@@ -22,7 +22,7 @@ jobs:
       - name: Install Dependencies
         run: pip install -r tourism_project/requirements.txt
       - name: Register Dataset
-        run: python tourism/project/model_building/data_register.py
+        run: python tourism_project/model_building/data_register.py
       - name: Upload Registered Dataset
         uses: actions/upload-artifact@v4
         with:
@@ -77,6 +77,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add tourism/deployment/best_tourism_prediction_model_v1.joblib   # path to the saved model file
+          git add tourism_project/deployment/best_tourism_prediction_model_v1.joblib   # path to the saved model file
           git commit -m "Add trained model [skip ci]" || echo "No changes to commit"
           git push
