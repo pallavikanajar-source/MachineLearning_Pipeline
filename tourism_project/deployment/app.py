@@ -5,16 +5,17 @@ import os
 
 
 # Load the model locally
-model_path = os.path.join(os.path.dirname(__file__), "best_tourism_prediction_model_v1.joblib")
-#model_path = "tourism_project/deployment/best_tourism_prediction_model_v1.joblib")
+#model_path = os.path.join(os.path.dirname(__file__), "best_tourism_prediction_model_v1.joblib")
+model_path = "tourism_project/deployment/best_tourism_prediction_model_v1.joblib"
 model = joblib.load(model_path)
 
 # Extract trained model and classification threshold
 #model = model_artifact["model"]
 #classification_threshold = model_artifact["threshold"]
-
+st.write("Saved model class:", model.__class__.__name__)
 st.write("Loaded model type:", type(model))
 st.write("Has predict method:", hasattr(model, "predict"))
+st.write("Has predict_proba:", hasattr(model, "predict_proba"))
 
 
 # Streamlit UI for Tourism Package Prediction
@@ -144,7 +145,7 @@ if st.button("Predict Tourism Package"):
 
     # Apply the same threshold used during model evaluation
     prediction = int(purchase_probability >= classification_threshold)
-    
+
     result = (
         "Tourism Package Purchased"
         if prediction == 1
